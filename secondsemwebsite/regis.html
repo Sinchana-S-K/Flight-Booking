@@ -1,0 +1,149 @@
+<html>
+<head>
+<title> Registration form </title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<center>
+
+<p> <font size=7 color=195372> Register now </font>
+
+
+<div class="registration" id="registration">
+<form onsubmit="return main(event)" method="POST" action="register.php">
+<font size=4>Enter your first name: <input type="text" id="firstname" name="firstname"> </input><br>
+Enter your last name: <input type="text" id="lastname" name="lastname"></input> <br>
+Gender: <input type="radio" name="gender" value="male" > Male
+<input type="radio" name="gender" value="female"> Female<br>
+Enter your phone number: <input type="text" id="phone" name="phone"> </input> <br>
+Enter your email id:  <input type="text" id="email" name="email"> </input> <br>
+Continent: <select id="continent" size=1 name="continent">
+<option value="">--Select--</option>
+<option value="Asia"> Asia 
+<option value="Africa"> Africa
+<option value="Europe"> Europe 
+<option value="North America"> North America 
+<option value="South America"> South America
+<option value="Australia"> Austarlia </select> <br>
+Comments: <textarea name="comments" rows=4 cols=15 wrap> Comments </textarea>
+</div>
+
+
+<br> 
+<input type="submit">  </input> <input type="reset"> </input>
+
+</font>
+</form> 
+
+<script>
+function validatename()
+{
+	let firstname=document.getElementById("firstname").value;
+	let lastname=document.getElementById("lastname").value;
+	if(firstname == "" || lastname=="")
+	{
+		alert("Name attributes should be filled");
+		return false;
+	}
+	for(let i=0; i<firstname.length; i++)
+	{
+		if(firstname[i]<='9' && firstname[i]>='0') 
+		{
+			alert ("First name should only contain letters");
+			return false;
+		}
+	}
+	for(let i=0; i<lastname.length; i++)
+	{
+		if(lastname[i]<='9' && lastname[i]>='0') 
+		{
+			alert("Last name should only contain letters");
+			return false;
+		}
+	}
+	return true;
+}
+function validategender() 
+{
+    let gender = document.querySelector('input[name="gender"]:checked');
+    if (gender === null || gender.value === undefined) 
+   {
+        alert("Please select a gender");
+        return false;
+    }
+    return true;
+}
+function validatephoneno()
+{
+	let phoneno=document.getElementById("phone").value;
+	
+	if(phoneno=="")
+	{
+		alert ("Please enter a phone number");
+		return false;
+	}
+	if(phoneno.length != 10)
+	{
+		alert ("Please enter a valid phone number");
+		return false;
+	}
+	for (let i = 0; i < phoneno.length; i++)
+	{
+        		if (phoneno[i] < '0' || phoneno[i] > '9') 
+		{ 
+            		alert("Phone number must contain only digits");
+            		return false;
+       		 }
+	}
+	return true;
+}
+function validateemail()
+{
+	let email=document.getElementById("email").value;
+	if(email=="")
+	{
+		alert ("Please enter an email id");
+		return false;
+	}
+	let e=false;
+	for(let i=0; i<email.length; i++)
+	{
+		if (email[i] == '@')
+		e = true;
+	}
+	if(e==false) {
+	alert ("Please enter a valid email id");
+	return false; }
+	else
+	return true;
+}
+function validatecontinent()
+{
+	let continent= document.getElementById("continent").value;
+	if(continent=="")
+	{
+		alert("Please select a continent");
+		return false;
+	}
+	return true;
+}
+
+function main(event)
+{
+	 event.preventDefault();
+	if(validatename() && validatephoneno() && validateemail() && validatecontinent() && validategender()) 
+	{
+	alert("Form submitted successfully");
+	event.target.submit(); 
+	}
+	else
+	return false;
+	
+}
+
+</script>
+
+</center>
+
+</body>
+</html>
