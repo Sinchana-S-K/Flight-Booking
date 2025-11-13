@@ -1,0 +1,133 @@
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            background-color: #2478a5a3;
+            font-family: Arial, sans-serif;
+        }
+        .loginform {
+            font-size: 1em;
+            height: 20em;
+            border: 0.1em solid #2478a5ea;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3); 
+            width: 20em;
+            padding: 1em;
+            border-radius: 1em;
+            background-color: #2478a5ea;
+            line-height: 3em;
+            color: black;
+        }
+        input[type="text"], input[type="password"] {
+            border: none;
+            border-radius: 0.5em;
+            height: 2em;
+            width: 23em;
+        }
+        input[type="submit"] {
+            background-color: #053a57ea;
+            color: white;
+            border: none;
+            padding: 1em;
+            border-radius: 1em;
+            width: 10em;
+        }
+        input[type="submit"]:hover {
+            cursor: pointer;
+            background-color: #0b5176ea;
+        }
+        .details {
+            border: 0.1em solid #7db3d1ea;
+            border-radius: 1em;
+            color: black;
+            padding: 0.5em;
+        }
+        .text {
+            color: #042030ea;
+        }
+        #message {
+            margin-top: 1em;
+            font-weight: bold;
+        }
+        a.home-link {
+            display: inline-block;
+            margin-top: 0.5em;
+            color: #042030ea;
+            text-decoration: none;
+        }
+        a.home-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Login</h1>
+        <div class="loginform">
+            <form onsubmit="validateLogin(event)">
+                <div class="text">Enter information to login:</div>
+                <div class="details">
+                    Name: <br><input type="text" id="name" name="name"> <br>
+                    Password: <br><input type="password" id="pass" name="pass"> <br>
+                </div>
+                <br>
+                <input type="submit" value="Login">
+            </form>
+
+            <!-- Message area -->
+            <div id="message"></div>
+        </div>
+    </center>
+
+    <script>
+function validateLogin(event) {
+    event.preventDefault();
+    console.log("validateLogin called");
+
+
+    const name = document.getElementById("name").value.trim();
+    const pass = document.getElementById("pass").value.trim();
+    const messageBox = document.getElementById("message");
+
+    messageBox.innerHTML = "";
+
+    if (name === "" || pass === "") {
+        messageBox.style.color = "red";
+        messageBox.innerText = "Please fill in both fields!";
+        return;
+    }
+
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "validatelogin.php", true); // ✅ make sure this matches your PHP file name
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+
+    console.log("AJAX request sent");
+
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            console.log("Response:", xhr.responseText);
+            if (xhr.status === 200) {
+                const response = xhr.responseText.trim();
+
+                if (response === "success") {
+                    window.location.href = "booking.php";
+                } else {
+                    messageBox.style.color = "darkred";
+                    messageBox.style.fontSize = "0.9em";
+                    messageBox.innerHTML = `
+                        Invalid login details. <br>
+        
+                    `;
+                }
+            } else {
+                console.error("Error: Status", xhr.status);
+            }
+        }
+    };
+
+    xhr.send("name=" + encodeURIComponent(name) + "&pass=" + encodeURIComponent(pass));
+}
+</script>
+
+</body>
+</html>
