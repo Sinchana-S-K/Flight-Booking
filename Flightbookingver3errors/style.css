@@ -1,0 +1,371 @@
+/* Reset Bootstrap interference */
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: #133d52 !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Prevent Bootstrap from forcing images to shrink */
+img {
+    max-width: none !important;
+    height: auto;
+}
+
+/* Make your table styles win */
+table, th, td {
+    border: inherit !important;
+}
+
+/* Override Bootstrap .container so YOUR layout stays same */
+.container {
+    width: max-content !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+}
+
+/* Optional: Reset Bootstrap button look */
+button, .btn {
+    border: none !important;
+    box-shadow: none !important;
+}
+body{
+background-color:white;
+font-family:Arial, Helvetica, sans-serif; }
+h1 {font-size:em; color: #c7ba8f;
+}
+h2{font-size:1em; color: #c7ba8f; text-align: center;
+}
+p {color:rgb(0, 0, 0); 
+}
+img {
+    border-radius: 1em;
+}
+a {
+    color: #195372;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Smooth hover effect */
+}
+input[type="submit"], input[type="reset"]{
+    background-color: #195372;
+    color: white;
+    border: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 20px;
+    width: 80px;
+    height: 40px;
+}
+.button
+{
+    background-color: #195372;
+    color: white;
+    border: 1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 20px;
+    width: 80px;
+    height: 40px;
+}
+h1, h2, p, ol, ul {
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+}
+.container
+{
+    display:flex;
+    gap: 20px;
+    margin: 0 auto;
+    width: max-content;
+}
+.k
+{
+    background-color: #2478a5a3;
+    padding: 5px;
+    height: 180px;
+    border-radius: 10px;
+    color: #c1e0f0;
+    width: 590px;
+    border: 1px solid #195372;
+}
+.l
+{
+    background-color: #2478a5a3;
+    padding: 10px;
+    height: 13em;
+    border-radius: 10px;
+    color: #c1e0f0;
+    width: 650px;
+    float: right;
+    border: 1px solid #195372;
+}
+.registration
+{
+    background-color: #2478a5a3;
+    padding: 5px;
+    height: 300px;
+    border-radius: 10px;
+    color: #c1e0f0;
+    width: 500px;
+    align-content: center;
+    margin: 0 auto; 
+    display: block;
+    border: 1px solid #195372; /* Add border */
+}
+hr {
+  height: 2px;
+  background-color: #195372;
+  border: none;
+}
+
+ul.custom {
+  list-style-type: none;
+}
+ul.custom li::before {
+  content: "✈️ ";
+  color: #195372;
+}
+
+.marqueemove
+{
+    width: 100%;
+    height: 30px;
+    background-color: #0e415d;
+    color: #efc01880;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.indexlinks table
+{
+    background-color: #062b3f;
+    width: 100%;
+    border: none;
+}
+.indexlinks th, td {
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 0px;
+}
+.indexlinks a 
+{
+    color: rgba(232, 184, 9, 0.603);
+    font-size: 20px;
+}
+.indexlinks a:hover 
+{
+    color: white;
+    text-decoration: underline;
+}
+.populardestinations table, tr, td
+{
+    border: none;
+    overflow-x:auto;
+    padding: 8px;
+}
+.populardestinations h2
+{
+    color: #c7ba8f;
+    font-size: 18px;
+}
+.populardestinations img
+{
+    width:95%;
+}
+.populardestinations img:hover
+{
+    transform: scale(1.05);
+    transition: transform 0.1s ease;
+
+}
+.london
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.london img
+{
+    width:99%;
+}
+.melbourne
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.melbourne img
+{
+    width:99%;
+}
+.manilla
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.manilla img
+{
+    width:99%;
+}
+.newyork
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.newyork img
+{
+    width:99%;
+}
+.paria
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.paria img
+{
+    width:99%;
+}
+.sydney
+{
+    background-color: #cda71ee4;
+    color: black;
+    text-align: center;
+    border-radius: 20px;
+    height: 200px;
+    width:230px;
+}
+.sydney img
+{
+    width:99%;
+}
+.airlines h2
+{
+    color: #c7ba8f;
+    font-size: 18px;
+}
+.airlines table, tr, td
+{
+    border: none;
+    overflow-x:auto;
+    padding: 8px;
+}
+.airlines img
+{
+    height:40px;
+    opacity: 0.8;
+}
+.airlines img:hover
+{
+    transform: scale(1.1);
+    transition: transform 0.1s ease;
+}
+.ticketcalc
+{
+    background-color: #ffdd64e4;
+    text-align:center;
+    width:30em;
+     border: 2px solid #b19739cb;
+    border-radius: 2em;
+    padding:1em;
+}
+/* Full-screen hero carousel */
+#heroCarousel {
+    height: 100vh; /* full screen */
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Slides fill the screen */
+.hero-img {
+    height: 100vh;
+    width: 100%;
+    object-fit: cover;  /* crop to fill screen */
+}
+/* Make carousel the positioning parent */
+#heroCarousel {
+    position: relative;
+}
+
+
+
+/* Overlay text on carousel */
+.hero-overlay {
+    position: absolute;
+    top:40%;
+    left: 10%;
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    text-shadow: 0px 0px 15px rgba(0,0,0,0.7);
+}
+
+/* Make text larger and bold */
+.hero-overlay h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: rgb(5, 0, 40);
+}
+
+.hero-overlay p {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    color: rgb(5, 0, 40);
+}
+
+/* Fullscreen hero image */
+.hero-img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+}
+.hero-form {
+    color: black;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.7);
+    border-radius: 0.5em;
+    border: solid 0.2em rgb(236, 236, 236);
+    padding: 1em;
+}
+.hero-form input, .hero-form select {
+    margin: 0.2em;
+    border-radius: 0.3em;
+    border: 1px solid #ececec;
+}
+.hero-btn {
+    background-color: #195372;
+    color: white;
+    border: none;
+    border-radius: 0.3em;
+    cursor: pointer;
+    font-size: 1rem;
+    width: auto;
+    padding: 0.5em;
+}
+.hero-btn:hover {
+    background-color: #0e415d;
+    color: white;
+    text-decoration: none;
+}
